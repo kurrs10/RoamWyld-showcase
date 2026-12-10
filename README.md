@@ -21,7 +21,7 @@ Roam Wyld is the app that should have existed the whole time.
 ## Solution
 
 A single mobile app (iPhone and Android) that:
-- **Imports** bookings from Gmail, PDF uploads, or manual entry — and validates them against real flight and hotel data
+- **Imports** bookings by forwarding confirmation emails to each trip's own address, from PDFs and photos, or by manual entry — and validates them against real flight and hotel data
 - **Guides** travelers step-by-step through every transit connection on their itinerary, with specific train lines, platform numbers, and ticket costs
 - **Informs** travelers of entry requirements, visa rules, and Schengen day limits — per passport, for mixed-nationality groups
 - **Works fully offline** — all critical content cached to the device at trip setup, before you ever board the plane
@@ -31,7 +31,8 @@ A single mobile app (iPhone and Android) that:
 ## Core Features
 
 ### Smart Import + Validation
-- Connect Gmail or Outlook — auto-detect travel confirmations, review before importing
+- Email forwarding — every trip gets its own private address; forward flight, hotel, Airbnb, tour and ticket confirmations, then review before importing
+- PDF and photo import — add a booking from a screenshot or PDF
 - Manual entry for any booking type: flights, hotels, activities
 - **Booking validation:** flight confirmation numbers verified against live airline data; hotels validated to exist via Google Places — fake or mistyped bookings are caught before they matter
 
