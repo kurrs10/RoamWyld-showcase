@@ -117,6 +117,8 @@ Every account created on or before the cutoff (2026-08-31) is permanently grandf
 
 ### Pricing Strategy
 
+> **Revised 2026-12-01:** the third market scan kept Pro as built and added a 1-month free trial, shown only when the store confirms the person is eligible. Launch moved to mid-to-late January 2027: the account's move to an LLC held up Apple's agreements, and App Review closes over the holidays. Two proposals were turned down for lack of evidence: an entry-rules-first store listing and an eSIM affiliate.
+>
 > **Revised 2026-10-20:** Pro launches annual-only at about $20/yr, built on non-AI features (PDF itinerary export, trip cover art, a trip recap card), so the paid tier doesn't carry a per-use AI cost. Everyone who has an account on Pro launch day keeps Pro free, forever. The August plan below is kept for the record of how the decision evolved.
 
 **Launch pricing (finalized 2026-08-31, since revised): $1.99/month · $9.99/year, 14-day free trial, no promo.**

@@ -2379,3 +2379,23 @@ The second market scan led to a revised Pro plan. It's annual-only, at about $20
 
 ### Keeping the signature feature true
 Entry requirements are the feature competitors can't match offline, so they have to be right. The November refresh added the EU's Entry/Exit System, which has fingerprinted non-EU visitors since April. It added an honest note that ETIAS is not required yet and has no confirmed date, plus a warning about paid ETIAS sites. It also brought in the current UK travel-authorisation fee, and fixed Ireland wrongly showing a 90-day limit for UK and EU passports.
+
+## Sessions — 2026-11-01 to 12-10 | Pro built behind a switch, Android live, iOS back on sale, and email forwarding proven on real mail
+
+### Pro, built and switched off until launch
+Everything for the paid tier is built and merged behind feature flags that stay off until launch day: the paywall, PDF itinerary export, a shareable trip recap card, a Founder card for early users, and a Membership screen. The recap card is captured from the card on screen, because an off-screen capture can come out blank on iOS. A 1-month free trial shows only when the App Store or Google Play confirms the person is eligible. Anyone else sees the plain paywall, so the app never promises a trial the store won't honour.
+
+### Legal before launch, not after
+The Pro terms and privacy changes went through three separate reviews (privacy, legal and GDPR/CCPA). All three said "OK with changes", so nothing was published until every change was made. One reviewer pushed back on a "free, forever" promise to early users as a consumer-protection risk. The founder chose qualified wording that matches the Terms. The terms went live with the required 14 days' notice, and account holders were emailed. Deleting an account now also deletes its subscription record at the payment provider, with a retry queue if that call fails.
+
+### Android: live on Google Play
+Android v1.5 passed Google's review and went live in November. The first submission was rejected because of a typo in the reviewer's login, not the app. A full automated test run on both platforms found two real bugs that had shipped quietly in earlier versions. One: the first PDF or photo import on iOS didn't open the file picker. Two: deleting your own trip showed a "You were removed" message. Both were fixed with tests. The test suite now refuses to run against the App Review account, after a cleanup step deleted its demo trip once. The trip was restored the same day.
+
+### iOS: off sale, and back
+After the developer account moved from a person to an LLC, Apple marked every agreement "Pending (New Legal Entity)" and quietly took the iOS app off sale. The founder pushed it through Apple's support channels while the iOS release stayed ready and passed its sign-offs. The app came back on sale on December 10, and iOS v1.5 went to the build server the same day.
+
+### Email forwarding, tested on real mail
+Forwarding a booking confirmation to a trip's private address is now live in production. Getting there took two fixes that only real email could reveal. First, the email provider's webhook carries no message body, so the server now fetches it. Second, the model sometimes wraps its JSON in extra text, so the parser now tolerates that. A live evaluation runs 21 unusual confirmations through the real pipeline: Airbnb, hostels, tours, museum and concert tickets, trains, buses, ferries, restaurants, cancellations, schedule changes, a promotional email and a prompt-injection attempt. The first full run scored 19/21, because train and bus times were being dropped. A clearer prompt rule plus a code fallback brought it to 21/21, and the prompt rule alone handled every case.
+
+### Security, checked against production
+A security review of the forwarding pipeline led to separate rate limits, so junk sent to random addresses can't use up the AI budget. It also added request size caps and constant-time secret checks. Read-only probes of production confirmed that anonymous users can't read any table (except one public config table, by design) or list file storage.
