@@ -65,7 +65,7 @@ Apple flagged that the paywall did not contain functional links to Terms of Serv
 **Guideline 2.1(b) — In-App Purchases Not Found:**
 Apple reviewers couldn't locate the IAP products during sandbox review. Root causes identified:
 1. Paid Apps Agreement not signed in App Store Connect (blocks all sandbox IAP)
-2. Test account `roam.wyld1@gmail.com` had Pro access via `beta_access` table — Apple reviewer likely logged in as Pro and never hit the paywall
+2. The App Review test account had Pro access via `beta_access` table — Apple reviewer likely logged in as Pro and never hit the paywall
 3. RevenueCat offerings not configured in dashboard — `getOfferings()` was returning null
 4. Apple didn't know the paywall path (Gmail Import button inside a trip)
 
