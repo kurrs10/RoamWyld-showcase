@@ -2399,3 +2399,9 @@ Forwarding a booking confirmation to a trip's private address is now live in pro
 
 ### Security, checked against production
 A security review of the forwarding pipeline led to separate rate limits, so junk sent to random addresses can't use up the AI budget. It also added request size caps and constant-time secret checks. Read-only probes of production confirmed that anonymous users can't read any table (except one public config table, by design) or list file storage.
+
+### Later on December 10: getting ready for Apple's 2027 requirement, and honest usage data
+- **iOS 27 SDK.** Apple warned that from April 2027 apps must be built with Xcode 27. Apps on the current framework version crash at launch when built that way, so the app was moved up four Expo versions, one at a time, with all 1,866 tests and the type check passing at each step. Along the way, an animation library that was installed but never used was removed. The upgrade sits on its own branch until simulator and emulator test runs on both platforms pass.
+- **Forwarding was reported as Gmail.** A usage-tracking design pass found that kept forwarded imports were recorded under the old Gmail import label, and dismissals weren't recorded at all. Both are fixed for the next build, with 14 new tests, and the dashboard notes say how to read the older data in the meantime.
+- **Decision log caught up,** and it is now updated at every session close.
+

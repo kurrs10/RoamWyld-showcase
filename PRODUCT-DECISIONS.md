@@ -263,3 +263,13 @@ After this runs: set `ALL_FREE = false`, configure RevenueCat offerings, submit 
 **Decision:** move the app four Expo versions (54 to 58), one at a time, with the full test suite and type check passing at each step. The goal is to build with Apple's iOS 27 SDK well before the April 2027 requirement.
 **Rejected:** one jump straight to the latest version, and waiting until the deadline.
 **Why:** apps on the old version crash at launch when built with the new SDK, so this can't be skipped. Upgrading one version at a time means each breakage has a single cause. Doing it in December keeps it out of the Pro launch window. The upgrade is on its own branch and needs full simulator runs on both platforms before it goes into a build.
+
+### Usage Data Must Name the Feature People Actually Use (December 10, 2026)
+**Decision:** forwarded imports get their own analytics label and their own outcome events (kept, partly saved, dismissed, cleared automatically). They had been recorded under the old Gmail import label, because forwarding reuses the Gmail review screen. Every review had checked that forwarding worked and was safe, but none checked what it reported.
+**Rejected:** keeping the old label and translating it in the dashboard.
+**Why:** usage numbers are part of what makes the product credible to a buyer. A dashboard showing Gmail imports in an app that has none would undermine every other number on it. Until the fix ships in the next build, the old label is documented as meaning forwarding, since real users can't import from Gmail.
+
+### The Decision Log Is Updated Every Session (December 10, 2026)
+**Decision:** this file is updated at the close of every development session, alongside the build log. A session that made no decision says so.
+**Rejected:** updating it only when a session felt significant.
+**Why:** that rule left the log two months behind while the build log stayed current. Decisions are the part of the record that shows how the product was run, so they can't be optional.
