@@ -34,6 +34,20 @@ A record of the significant product decisions made during the build: what was ch
 
 **Pro pricing:** $1.99/mo · $9.99/yr, 14-day trial, no promo — deliberately far below the $39.99–$59.99/yr category to prioritize growth; a one-step increase (~$19.99/yr) follows once there's conversion data, new subscribers only. Every pre-cutoff account is grandfathered free forever, unconditionally.
 
+**Superseded again 2026-10-20, after the second market scan:** Pro is **annual-only, about $20/yr**, and built on features that cost nothing per use: PDF itinerary export, trip cover art and a shareable trip recap card. Offline access, entry requirements and email import stay free.
+**Rejected:** the unlimited-AI gate from August, and a monthly plan.
+**Why:** an AI gate ties the paid tier to the one cost that grows with every use, so the heaviest users would also be the least profitable. It also charges for things competitors give away. A bundle with no per-use cost keeps every Pro subscriber profitable from day one. One annual price is simpler to explain, cheaper to support, and matches how people plan trips: a few times a year, not every month.
+
+### Free Trial Only When the Store Says So (December 2026)
+**Decision:** a 1-month free trial, shown only when the App Store or Google Play confirms the person is eligible. Everyone else sees the plain paywall.
+**Rejected:** trial copy hard-coded in the app.
+**Why:** the store decides who gets an introductory offer, not the app. Hard-coded copy would promise a trial to someone the store then charges, which is the kind of mismatch that produces refunds, one-star reviews and review-guideline trouble.
+
+### Pro Launch Moved to January; "Back on the App Store" Goes First (December 1, 2026)
+**Decision:** split the next milestone in two. First, get iOS back on sale and ship v1.5 there (December). Then launch Pro on both stores in mid-to-late January 2027.
+**Rejected:** holding everything for one combined Pro release in mid-December.
+**Why:** Apple's verification of the new LLC had stalled for a month, and paid apps need agreements that couldn't be signed until it cleared. App Review also slows down over the holidays. Tying the free release to the paid one would have kept iOS users waiting on paperwork that had nothing to do with them.
+
 ---
 
 ### Grandfathering: Founding Cohort Gets Pro Forever
@@ -56,6 +70,8 @@ ON CONFLICT (user_id) DO NOTHING;
 
 After this runs: set `ALL_FREE = false`, configure RevenueCat offerings, submit v1.1. New signups see the paywall. Founding cohort's `isPro` check hits the Supabase `beta_access` table first and returns true — they never see RevenueCat.
 
+**Update (November 2026):** the cohort is now "everyone with an account at Pro launch", and they see a Founder card plus a Membership screen. A legal reviewer pushed back on a bare "free, forever" promise as a consumer-protection risk. The founder chose qualified wording that matches the Terms over the stronger marketing line.
+
 ---
 
 ## Architecture Decisions
@@ -74,6 +90,11 @@ After this runs: set `ALL_FREE = false`, configure RevenueCat offerings, submit 
 **Decision:** All AI calls routed through a backend Edge Function with JWT verification.
 **Rejected:** Direct client-side API call with key in the app bundle.
 **Why:** API keys in mobile app bundles are extractable. This isn't a theoretical risk — it's a standard attack. The backend proxy adds one network hop but makes key exposure impossible by architecture, not by policy.
+
+### Third-Party API Keys Out of the App Entirely (October 2026)
+**Decision:** flight and hotel checks go through the backend too, with a per-user daily limit, like the AI calls already did.
+**Rejected:** keeping the validation keys in the app and restricting them at the provider.
+**Why:** an October audit showed the same reasoning as the transit proxy applied to every paid key, not just the AI one. Provider-side restrictions can be worked around, and a leaked key bills the company. Moving the calls server-side removed the whole class of risk instead of patching one key at a time.
 
 ---
 
@@ -103,6 +124,15 @@ After this runs: set `ALL_FREE = false`, configure RevenueCat offerings, submit 
 **Decision:** The shipped sharing feature is deliberately narrow — invite one travel partner, per-item visibility (visible to both, or private to whoever added it), enforced at the database level. That's it.
 **Rejected:** The originally-scoped "Group / Couple Mode" — color-coded per-traveler itinerary views, separate trip-structure modes for traveling together vs. apart, per-person passport/insurance/emergency profiles, in-app trip chat, and a pre-trip checklist with task assignment.
 **Why:** The bigger vision was still sitting in the product's own feature list as if it were built, discovered during an app-store-readiness review. Rather than either quietly ship the mismatch or scramble to build the full vision under review pressure, the call was to ship what actually solves the core need (two people seeing the same itinerary, with a privacy escape hatch) and be explicit that the rest is a real future direction, not a broken promise. A narrower, correctly-described feature beats a broader, inaccurately-described one.
+
+### Email Forwarding Replaces Gmail Access (October 11, 2026; live for everyone December 10)
+**Decision:** stop pursuing Google's verification for Gmail access. The main import path is now forwarding a confirmation to a trip's private address. Gmail sign-in stays in testing mode only.
+**Rejected:** another round with Google's verification review, and building Outlook access as a second inbox connection.
+**Why:**
+- Google's restricted-scope review had rejected the app seven times, in a loop of requests for new demo videos, each round costing founder hours.
+- Forwarding works with every email provider, not just Gmail, so the Outlook question goes away.
+- It reads far less: the app sees only the emails the person chooses to send, never their inbox. That is an easier privacy story for users, app reviewers and any future buyer.
+- It shipped free to everyone on its own schedule once a live test on real mail and a 21-case evaluation of unusual bookings both passed, instead of waiting for the Pro release.
 
 ---
 
@@ -138,6 +168,16 @@ After this runs: set `ALL_FREE = false`, configure RevenueCat offerings, submit 
 ### App Store Submission: June 27 Internal Target (Not June 30)
 **Decision:** Internal target for App Store submission is June 27.
 **Why:** Apple review typically takes 24–48 hours for a first submission. Three days are not slack — they are the review window. Submitting on June 30 means the app is likely live July 2–3. The CPO panel flagged this explicitly: June 27 is the deadline, not June 30.
+
+### Two Written Goals Rank Everything (October 11, 2026)
+**Decision:** every feature competes on how much it moves one of two goals per hour of founder time: profitable in 2027, and a product another company would want to own. Nothing is scoped without a short evidence brief (market gap, own usage data, effort). A monthly market scan re-ranks the backlog.
+**Rejected:** a feature roadmap ranked by instinct and "it would be nice".
+**Why:** with a few hours a week of founder time, every wrong build costs a month. Written evidence also makes the backlog explainable to a buyer: each item says why it was chosen.
+
+### No Fix-Only Android Builds (December 1, 2026)
+**Decision:** Android fixes found after the v1.5 launch wait on the release branch and ship with the Pro release.
+**Rejected:** a small Android build for two minor bugs.
+**Why:** both bugs were minor and had already been in earlier versions, so the launch build didn't make anything worse. Each store build costs founder time for review, release notes and rollout. Bundling them into a release users will notice anyway costs nothing extra.
 
 ---
 
@@ -203,3 +243,23 @@ After this runs: set `ALL_FREE = false`, configure RevenueCat offerings, submit 
 ### A Test Isn't Done Until Breaking the Code Fails It
 **Decision:** For any new test that guards a privacy or security behavior, the reviewer deliberately breaks the code it protects (removes the check, widens the permission, logs the forbidden value) and confirms the test goes red.
 **Why:** A review found that removing the very line that stops email attachments from being downloaded left all 1,100+ tests green. The test checked a helper function on its own, not the behavior users depend on. Mutation checks found several more tests like it that passed for the wrong reasons.
+
+### Review Effort Scales With Risk (October 11, 2026)
+**Decision:** three review tiers. Docs and copy get the test suite only. App code adds QA and code review. Database, auth, privacy, edge functions and payments get the full set of specialist reviews. Every tier gets one full round, then only the fixes are re-checked, and only blocking or major findings hold a merge.
+**Rejected:** every reviewer on every change, and round after round of re-review.
+**Why:** running all reviewers on a copy fix wasted time that the risky changes needed. Tying effort to blast radius kept the strict path for the changes that can leak data or charge money.
+
+### Live Model Evaluations Stay Out of CI (December 2026)
+**Decision:** the 21-case forwarding evaluation calls the real model and runs on demand before any prompt change ships, not on every commit.
+**Rejected:** running it in CI.
+**Why:** it costs money on every run, its results vary slightly between runs, and it needs a production API key that CI shouldn't hold. Unit tests in CI pin the prompt rules and the parsing code, and the live evaluation checks that the model actually follows them.
+
+### The Founder Doesn't Test by Hand (December 2026)
+**Decision:** test cases become automated simulator and emulator flows. Every build request names the automated run behind it, and the run is repeated if anything changed since.
+**Rejected:** a manual checklist for the founder before each build.
+**Why:** her time is the scarcest resource in the project. A build was once proposed on the strength of a run from nine days earlier, without saying so. Naming the run makes "it was tested" something she can check, not something she has to trust.
+
+### Upgrade the Framework One Version at a Time, Ahead of the Deadline (December 2026)
+**Decision:** move the app four Expo versions (54 to 58), one at a time, with the full test suite and type check passing at each step. The goal is to build with Apple's iOS 27 SDK well before the April 2027 requirement.
+**Rejected:** one jump straight to the latest version, and waiting until the deadline.
+**Why:** apps on the old version crash at launch when built with the new SDK, so this can't be skipped. Upgrading one version at a time means each breakage has a single cause. Doing it in December keeps it out of the Pro launch window. The upgrade is on its own branch and needs full simulator runs on both platforms before it goes into a build.
